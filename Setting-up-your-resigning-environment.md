@@ -1,6 +1,3 @@
-Setting up your resigning environment
-=====================================
-
 Creating an apple-id
 --------------------
 If you have an apple device you already have one, but maybe for testing purposes is better just to create a new appleid to resign and develop your stuff without messing with the data in your personal ID.
