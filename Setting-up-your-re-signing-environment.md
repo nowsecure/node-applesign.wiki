@@ -1,10 +1,24 @@
-Creating an apple-id
+The following instructions were developed using Xcode 11.2.1, iOS 13.2.2, and node-applesign 3.4.2, although they will likely work for other versions as well.
+
+Installing node-applesign
+-------------------------
+These instructions assume that you have cloned the node-applesign repo and are invoking `applesign` from the `bin` directory.  You can also install `applesign` globally on your host as a command-line tool via npm:
+
+```
+$ npm install -g applesign
+```
+
+When installed in this manner, simply replace `bin/applesign.js` in the instructions with `applesign`.
+
+Creating an Apple ID
 --------------------
-If you have an apple device you already have one, but maybe for testing purposes is better just to create a new appleid to resign and develop your stuff without messing with the data in your personal ID.
+If you have an Apple device you already have an Apple ID, but creating one separate from your personal account is recommended for re-signing and development. 
 
-You can create a new apple-id from an iOS device in `Settings -> Mail -> Add Account -> iCloud -> Create AppleID`
+You can create a new Apple ID from an iOS device in the Settings app.  While signed out, click the “Sign in to your iPhone” link and follow the instructions.
 
-Setting up XCode to run our project
+You can also create an Apple ID when setting up your Xcode project, as outlined in the next section.
+
+Setting up Xcode to run our project
 -----------------------------------
 * Install and run XCode in your OSX
 * Create an empty iOS project
