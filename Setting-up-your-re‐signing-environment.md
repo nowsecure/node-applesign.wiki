@@ -28,7 +28,9 @@ Setting up Xcode to run our project
 [[/images/devteam.png|Signing & Capabilities tab in Xcode]]
 4. Plug in your favourite non-jailbroken device.  If you haven’t previously connected it, Xcode will notify you that it is preparing the device for development.  Follow any on-screen prompts.
 5. Make sure your device is selected, then build and run the application by pressing the “Play” button.  Follow any on-screen prompts.
+[[/images/playbutton.png|Play button in Xcode]]
 6. If you haven’t used this account to deploy apps to the device previously, you will see an error message that prompts you to trust your Developer App certificate on your device.
+[[/images/certerrormessage.png|Xcode error message "Could not launch"]]  
 Follow the instructions in the error message to do so.  For instance, in iOS 13.2.2, navigate to General -> Profiles & Device Management, then select your certificate and follow the on-screen instructions to trust it.
 7. Build and run the app again.  It should successfully launch.
 
@@ -39,7 +41,8 @@ Re-signing
 
 Let's see how to use `applesign` to re-sign a random .ipa to run on your jailed device.
 
-1. Open the Xcode iOS project you created in the previous section and click on the Products folder in the left column to display the bundle directory (.app).
+1. Open the Xcode iOS project you created in the previous section and click on the Products folder in the left column to display the bundle directory (.app).  
+[[/images/products.png|Xcode folder hierarchy showing Products]]
 2. Drag the bundle to a Terminal window to grab the path and then `cd` to that directory; alternatively Ctrl-click and select “Show in Finder” then Ctrl-click and select “Show Package Contents” to navigate into the bundle directory.
 3. Copy the `embedded.mobileprovision` file to your home directory.  We are now ready to re-sign!
 4. Re-sign your .ipa file:
@@ -85,3 +88,4 @@ To facilitate advanced MITM techniques (such as SSL Stripping/HTTPS downgrade to
 Troubleshooting
 ---------------
 If the application fails to install to your device after re-signing, the errors logged on the device frequently indicate why.  To view system logs with the Console app on macOS, navigate to Applications->Utilities->Console in Finder.  You can also launch the Console app in Xcode from Window->Devices and Simulators; select your device in the left-hand pane and click the “Console” button.  In the Console app, make sure your device is selected in the left-hand pane and then search for “mobile_installation_proxy” to filter the messages down to install-related events.  
+[[/images/console.png|Console app example]]
