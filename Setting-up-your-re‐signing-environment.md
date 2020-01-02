@@ -77,3 +77,7 @@ To facilitate advanced MITM techniques (such as SSL Stripping/HTTPS downgrade to
 ```
   -H, --allow-http              Add NSAppTransportSecurity.NSAllowsArbitraryLoads in Info.plist
 ```
+
+Troubleshooting
+---------------
+If the application fails to install to your device after re-signing, the errors logged on the device frequently indicate why.  To view system logs with the Console app on macOS, navigate to Applications->Utilities->Console in Finder.  You can also launch the Console app in Xcode from Window->Devices and Simulators; select your device in the left-hand pane and click the “Console” button.  In the Console app, make sure your device is selected in the left-hand pane and then search for “mobile_installation_proxy” to filter the messages down to install-related events.  
