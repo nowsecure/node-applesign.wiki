@@ -2,7 +2,7 @@ The following instructions were developed using Xcode 11.2.1, iOS 13.2.2, and no
 
 Installing node-applesign
 -------------------------
-These instructions assume that you have cloned the node-applesign repo and are invoking `applesign` from the `bin` directory.  You can also install `applesign` globally on your host as a command-line tool via npm:
+These instructions assume that you have cloned the node-applesign repo and are invoking `applesign` from the `bin` directory.  You can also install `applesign` [globally on your host](https://nodejs.dev/npm-global-or-local-packages) as a command-line tool via npm:
 
 ```
 $ npm install -g applesign
