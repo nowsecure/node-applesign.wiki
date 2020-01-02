@@ -20,39 +20,16 @@ You can also create an Apple ID when setting up your Xcode project, as outlined 
 
 Setting up Xcode to run our project
 -----------------------------------
-* Install and run XCode in your OSX
-* Create an empty iOS project
-* Plug your favourite non-jailbroken device
-* Press play
-* Then it will ask for setting up the apple certificate
-* Login with your credentials and press play again
-* Run will fail because the device doesn't have this certificate installed
+1. Install and launch Xcode on macOS.
+2. Create an empty iOS project (File -> New -> Project and choose “Single View App”).
+3. Under Targets, select the app and click the “Signing & Capabilities” tab.  In the “Team” dropdown, select your existing development account or “Add an Account...” to add an existing account or create a new account.
+4. Plug in your favourite non-jailbroken device.  If you haven’t previously connected it, Xcode will notify you that it is preparing the device for development.  Follow any on-screen prompts.
+5. Make sure your device is selected, then build and run the application by pressing the “Play” button.  Follow any on-screen prompts.
+6. If you haven’t used this account to deploy apps to the device previously, you will see an error message that prompts you to trust your Developer App certificate on your device.
+Follow the instructions in the error message to do so.  For instance, in iOS 13.2.2, navigate to General -> Profiles & Device Management, then select your certificate and follow the on-screen instructions to trust it.
+7. Build and run the app again.  It should successfully launch.
 
-Grabbing the certificate:
--------------------------
-* Open XCode -> Preferences -> Accounts
-* Click in the gear icon in the bottom-left corner of the window
-* Click in the 'Export Developer accounts' option
-* Enter a random password and create the .developerprofile anywhere
-
-Finding the right certificate and mobileprovisioning
-----------------------------------------------------
-* Run bin/ipa-resign.js --identities
-* unzip foo.developerprofile
-* Find the .p12 file that matches the ID you want to use for signing
-* Install that .p12 in the iDevice (using Safari, or mail, ...)
-
-Running your app
-----------------
-* Press play again and XCode should build+sign+install
-* But fail at run because the certificate hasnt been trusted yet
-* Open Settings in the iDevice
-* Then go to General -> Profiles & Device Management
-* In the DEVELOPER APPS block click in the cert
-* Click the "Trust <id>" button
-* Go to the Springboard and tap the app
-
-Right now have been able to create a simple iOS app, get the developer certificate associated with an specific appleid (which doesn't needs to be logged in the target device) and installed everything in the device.
+You have created a simple iOS app, signed it, and trusted the Developer App certificate on the device.  You now have everything necessary to re-sign an application for a jailed device.
 
 Resigning
 ---------
