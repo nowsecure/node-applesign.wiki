@@ -71,11 +71,12 @@ Applesign provides multiple options to make apps run on different devices, older
 ```
 In order to sideload apps with watchOS extensions, a separate provisioning profile associated with the watch is required for re-signing. Use the following flag to work around this issue:
 ```
-  -w, --without-watchapp        Remove watchOS extension from the IPA before re-signing
+  -w, --without-watchapp        Remove watchOS extension before re-signing
 ```
 To facilitate advanced MITM techniques (such as SSL Stripping/HTTPS downgrade to capture all communications in plaintext) we can use this flag to allow unencrypted HTTP:
 ```
-  -H, --allow-http              Add NSAppTransportSecurity.NSAllowsArbitraryLoads in Info.plist
+  -H, --allow-http              Add NSAppTransportSecurity.NSAllowsArbitraryLoads 
+                                in Info.plist
 ```
 
 Troubleshooting
