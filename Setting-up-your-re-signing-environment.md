@@ -31,32 +31,24 @@ Follow the instructions in the error message to do so.  For instance, in iOS 13.
 
 You have created a simple iOS app, signed it, and trusted the Developer App certificate on the device.  You now have everything necessary to re-sign an application for a jailed device.
 
-Resigning
+Re-signing
 ---------
 
-Let's see how to use `ipa-resign` to re-sign a random IPA to run in there.
+Let's see how to use `applesign` to re-sign a random .ipa to run on your jailed device.
 
-* Open the XCode iOS project and click in the Products folder in the left column
-* Drag the product app to a Terminal to grab the path
-* In the terminal we will `cd` to that directory
-* Copy the `embedded.mobileprovision` file to your home
-
-We are now ready to resign!
-
-* Use `bin/ipa-resign.js --identities` to find out the ID (hash)
-* Run it like this:
-
+1. Open the Xcode iOS project you created in the previous section and click on the Products folder in the left column to display the bundle directory (.app).
+2. Drag the bundle to a Terminal window to grab the path and then `cd` to that directory; alternatively Ctrl-click and select “Show in Finder” then Ctrl-click and select “Show Package Contents” to navigate into the bundle directory.
+3. Copy the `embedded.mobileprovision` file to your home directory.  We are now ready to re-sign!
+4. Re-sign your .ipa file:
 ```
-$ bin/ipa-resign.js --identity <hashid> \
-   --mobileprovision ~/embedded.mobileprovision \
-   path/to/your.ipa
+$ bin/applesign.js --mobileprovision ~/embedded.mobileprovision \
+                   path/to/your.ipa
 ```
-
-This command will create a `path/to/your-resigned.ipa` file which can be installed with ios-deploy or ideviceinstaller like this:
-
+If the application being signed requires more entitlements than your certificate allows, you can add `-c` to clone the entitlements in your provisioning profile instead. After running `applesign`, you will have a `path/to/your-resigned.ipa` file which can be installed with `ios-deploy` or `ideviceinstaller` like this:
 ```
-$ ios-deploy -b your.ipa
+$ ideviceinstaller -i your-resigned.ipa
 ```
+You can also install the file with Xcode by navigating to Window->Devices and Simulators and dragging the .ipa file onto the “Installed Apps” pane for the target device.
 
 If you want to install the same app twice just use `--bundleid` to adjust it to a different one.
 
