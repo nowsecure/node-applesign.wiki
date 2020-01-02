@@ -16,6 +16,8 @@ If you have an Apple device you already have an Apple ID, but creating one separ
 
 You can create a new Apple ID from an iOS device in the Settings app.  While signed out, click the “Sign in to your iPhone” link and follow the instructions.
 
+[[/images/settings.png|Settings screen on iPhone]]
+
 You can also create an Apple ID when setting up your Xcode project, as outlined in the next section.
 
 Setting up Xcode to run our project
@@ -23,6 +25,7 @@ Setting up Xcode to run our project
 1. Install and launch Xcode on macOS.
 2. Create an empty iOS project (File -> New -> Project and choose “Single View App”).
 3. Under Targets, select the app and click the “Signing & Capabilities” tab.  In the “Team” dropdown, select your existing development account or “Add an Account...” to add an existing account or create a new account.
+[[/images/devteam.png|Signing & Capabilities tab in Xcode]]
 4. Plug in your favourite non-jailbroken device.  If you haven’t previously connected it, Xcode will notify you that it is preparing the device for development.  Follow any on-screen prompts.
 5. Make sure your device is selected, then build and run the application by pressing the “Play” button.  Follow any on-screen prompts.
 6. If you haven’t used this account to deploy apps to the device previously, you will see an error message that prompts you to trust your Developer App certificate on your device.
