@@ -50,6 +50,15 @@ $ ideviceinstaller -i your-resigned.ipa
 ```
 You can also install the file with Xcode by navigating to Window->Devices and Simulators and dragging the .ipa file onto the “Installed Apps” pane for the target device.
 
+Modifying the Bundle Identifier
+-------------------------------
 If you want to install the same app twice just use `--bundleid` to adjust it to a different one.
 
+```
+$ bin/applesign.js --mobileprovision ~/embedded.mobileprovision \
+                   --bundleid new.bundle.identifier \
+                   path/to/your.ipa
+```
+
 Bear in mind that you don't need a developer account to do this.
+
