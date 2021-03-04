@@ -45,12 +45,26 @@ Let's see how to use `applesign` to re-sign a random .ipa to run on your jailed 
 [[/images/products.png|Xcode folder hierarchy showing Products]]
 2. Drag the bundle to a Terminal window to grab the path and then `cd` to that directory; alternatively Ctrl-click and select “Show in Finder” then Ctrl-click and select “Show Package Contents” to navigate into the bundle directory.
 3. Copy the `embedded.mobileprovision` file to your home directory.  We are now ready to re-sign!
-4. Re-sign your .ipa file:
+4. Re-sign your .ipa file!  When using a free Apple ID (versus a paid developer account) we recommend signing as follows:
 ```
 $ bin/applesign.js --mobileprovision ~/embedded.mobileprovision \
+                   --bundleid [bundle identifier from embedded.mobileprovision] \
+                   --clone-entitlements \ 
+                   --all \
                    path/to/your.ipa
 ```
-If the application being signed requires more entitlements than your certificate allows, you can add `-c` to clone the entitlements in your provisioning profile instead. After running `applesign`, you will have a `path/to/your-resigned.ipa` file which can be installed with `ios-deploy` or `ideviceinstaller` like this:
+or with less typing:
+```
+$ bin/applesign.js -m ~/embedded.mobileprovision -b [bundle identifier] -c -a path/to/your.ipa
+```
+These options will:
+* Set the bundle identifier of the signed ipa to match the provision profile
+* Use the entitlements from the provision profile to sign
+* Sign all eligible files, even if they are not referenced by the application
+
+If you are using a paid developer account, setting the bundle identifier should not be necessary.
+
+After running `applesign`, you will have a `path/to/your-resigned.ipa` file which can be installed with `ios-deploy` or `ideviceinstaller` like this:
 ```
 $ ideviceinstaller -i your-resigned.ipa
 ```
